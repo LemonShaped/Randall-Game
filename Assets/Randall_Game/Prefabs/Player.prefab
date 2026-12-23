@@ -541,12 +541,15 @@ MonoBehaviour:
   hurtTimeout: 1
   hurtTimeoutRemaining: 10
   movement: {x: 0, y: 0}
-  inventoryObj: {fileID: 7728558390827499046}
-  inventory: []
   cameras:
     general: {fileID: 0}
     underground: {fileID: 0}
     jumping: {fileID: 0}
+  inventoryObj: {fileID: 7728558390827499046}
+  inventory: []
+  groundCamKeepVisibleDist: 1
+  groundCamMaxSearch: 3
+  groundCamMaxMove: 3
 --- !u!50 &4482333105400101336
 Rigidbody2D:
   serializedVersion: 5

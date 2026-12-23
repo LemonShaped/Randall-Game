@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79e04f1c55518cb4cb036453b1403a03, type: 3}
   m_Name: IconsList
   m_EditorClassIdentifier: 
-  iconsCount: 2
+  iconsCount: 3
   gameManagerIconFor:
   - manager
   - service
@@ -20,7 +20,6 @@ MonoBehaviour:
   icons:
   - HorizontalLayoutGroup
   - Scrollbar
-  - Camera
   - Rigidbody
   - Animator
   - Animation
@@ -52,4 +51,9 @@ MonoBehaviour:
   - NavMeshAgent
   - Cloth
   - LODGroup
-  - CinemachinePositionComposer
+  - CinemachineBrain
+  - CinemachineComponentBase
+  - Rigidbody2D
+  - Collider2D
+  - Camera
+  - CinemachineExtension

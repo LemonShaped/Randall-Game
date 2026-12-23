@@ -1,8 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 using Unity.Cinemachine;
+using Unity.Mathematics;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 public class PlayerController : LiquidCharacter
 {
@@ -26,6 +31,12 @@ public class PlayerController : LiquidCharacter
     public Transform inventoryObj;
 
     public List<PickupObject> inventory = new();
+
+    [SerializeField] float groundCamKeepVisibleDist = 1;
+    [SerializeField] float groundCamMaxSearch = 3;
+    [SerializeField] float groundCamMaxMove = 3;
+
+    Camera mainCamera;
 
 
     void EnableInput()
@@ -62,6 +73,7 @@ public class PlayerController : LiquidCharacter
 
     public override void Awake()
     {
+        mainCamera = Camera.main;
         if (inventoryObj == null) {
             Debug.LogWarning("PlayerController: inventory not set, using self as inventory by default");
             inventoryObj = transform;
@@ -187,6 +199,58 @@ public class PlayerController : LiquidCharacter
 
         }
 
+
+        if (CurrentMode is ModesEnum.Liquid or ModesEnum.Ice or ModesEnum.Jelly)
+        {
+            Vector2 topLeft = mainCamera.ViewportToWorldPoint(new Vector3(0, 1));
+            Vector2 bottomLeft = mainCamera.ViewportToWorldPoint(new Vector3(0, 0));
+            Vector2 topRight = mainCamera.ViewportToWorldPoint(new Vector3(1, 1));
+            Vector2 bottomRight = mainCamera.ViewportToWorldPoint(new Vector3(1, 0));
+
+            CinemachinePositionComposer generalComposer = (CinemachinePositionComposer)cameras.general.GetCinemachineComponent(CinemachineCore.Stage.Body);
+
+            RaycastHit2D hit = Physics2D.Linecast(topLeft, bottomLeft + (groundCamMaxSearch * Vector2.down), GroundLayers);
+            if (hit)
+            {
+                (float w, float h) = generalComposer.Composition.DeadZone.Size;
+
+                Vector2 min = mainCamera.ViewportToWorldPoint(new(
+                    0.5f + generalComposer.Composition.ScreenPosition.x - w * 0.5f,
+                    0.5f - generalComposer.Composition.ScreenPosition.y - h * 0.5f));
+                Vector2 max = mainCamera.ViewportToWorldPoint(new(min.x + w, min.y + h));
+
+
+                gameManager.DrawGizmos(() => {
+                    Gizmos.color = Color.red;
+                    Gizmos.DrawLine(min, max);
+                });
+
+
+
+                // Rect cameraSoftBounds = new() {
+                //     size = generalComposer.Composition.DeadZone.Size,
+                //     center = new(
+                //         0.5f + generalComposer.Composition.ScreenPosition.x,
+                //         0.5f - generalComposer.Composition.ScreenPosition.y )
+                // };
+                //
+                // Rect boundsWorld = new Rect() { min = mainCamera.ViewportToWorldPoint(cameraSoftBounds.min),
+                //     max = mainCamera.ViewportToWorldPoint(cameraSoftBounds.max) };
+
+
+                float targetBottomLeft = bottomLeft.y + ( min.y - transform.position.y);
+                float distance = hit.point.y - bottomLeft.y + groundCamKeepVisibleDist - generalComposer.TargetOffset.y;
+                // generalComposer.TargetOffset.y
+                // Debug.Log($"move {distance}");
+
+                // if (move.y > -seeGround || move.y < seeGround)
+                    // generalComposer.TargetOffset.y += move.y * .1f;
+                // else if (move.y < -seeGround)
+                // {
+                //     generalComposer.TargetOffset.y = seeGround;
+                // }
+            }
+        }
     }
 }
 /*

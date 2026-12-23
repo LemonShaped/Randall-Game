@@ -6620,7 +6620,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3818588695739271092, guid: 9d64bdf30dcc9fa47a8190c149c0bdff, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -7.499
+      value: -6.995
       objectReference: {fileID: 0}
     - target: {fileID: 3818588695739271092, guid: 9d64bdf30dcc9fa47a8190c149c0bdff, type: 3}
       propertyPath: m_LocalPosition.z
@@ -10189,9 +10189,9 @@ Transform:
   m_Children:
   - {fileID: 493842}
   - {fileID: 560945358}
-  - {fileID: 483696806}
-  - {fileID: 10396675}
   - {fileID: 269276372}
+  - {fileID: 10396675}
+  - {fileID: 483696806}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1378101993

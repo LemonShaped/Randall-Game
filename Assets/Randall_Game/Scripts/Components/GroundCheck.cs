@@ -1,3 +1,4 @@
+using System;
 using UnityEditor;
 using UnityEngine;
 
@@ -7,6 +8,13 @@ public class GroundCheck : MonoBehaviour
     public Vector2 pointB;
     public bool mirror;
     public bool showGizmo;
+
+    GameManager gameManager;
+
+    void Awake()
+    {
+        gameManager = GameObject.FindWithTag("GameController")?.GetComponent<GameManager>();
+    }
 
     void OnValidate() {
         if (mirror)
@@ -36,7 +44,7 @@ public class GroundCheck : MonoBehaviour
                 new Vector2(TopLeft.x, BottomRight.y)
             },
 
-            (TryGetComponent(out LiquidCharacter player) && CheckGround(player.GroundLayers)) ? Color.green.WithAlpha(0.3f) : Color.clear,
+            CheckGround(gameManager.groundLayers) ? Color.green.WithAlpha(0.3f) : Color.clear,
             Color.white);
         }
     }

@@ -74,12 +74,14 @@ public class StateChangingObject : MonoBehaviour
 
         player.rb.position = (Vector2)transform.position + offset;
         player.rb.constraints |= RigidbodyConstraints2D.FreezePosition;
+
+        Transform playerParent = player.transform.parent;
         player.transform.parent = this.transform;
 
         yield return new WaitForSeconds(convertTime);
         yield return new WaitForFixedUpdate();
 
-        player.transform.parent = transform.parent;
+        player.transform.parent = playerParent;
         player.rb.constraints &= ~RigidbodyConstraints2D.FreezePosition;
 
         player.CurrentMode = convertInto;

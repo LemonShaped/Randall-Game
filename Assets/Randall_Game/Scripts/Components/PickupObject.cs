@@ -49,7 +49,7 @@ public class PickupObject : MonoBehaviour
 
     static bool CanBeDropped(PlayerController byPlayer)
     {
-        return true;
+        return byPlayer != null;
     }
 
     /// <returns>Success picking up</returns>

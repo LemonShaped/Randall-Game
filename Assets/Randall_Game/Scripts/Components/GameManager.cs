@@ -39,6 +39,8 @@ public class GameManager : MonoBehaviour
     //    Debug.Log(winScreen.GetComponent<VideoPlayer>().url);
     //}
 
+
+
     void OnEnable()
     {
         controls = new Controls();
@@ -182,6 +184,25 @@ public class GameManager : MonoBehaviour
                 return false;
         }
 
+    }
+
+
+    List<Action> incomingCommands = new();
+    List<Action> commandsToRender = new();
+    public void DrawGizmos(Action func) =>
+        incomingCommands.Add(func);
+
+    void Update()
+    {
+        commandsToRender.Clear();
+        commandsToRender.AddRange(incomingCommands);
+        incomingCommands.Clear();
+    }
+
+    void OnDrawGizmos()
+    {
+        foreach (Action drawCommand in commandsToRender)
+            drawCommand?.Invoke();
     }
 }
 

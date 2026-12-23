@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics.CodeAnalysis;
+using Unity.Mathematics;
 using UnityEngine;
 
 
@@ -66,6 +67,18 @@ public static class PureColour
 [SuppressMessage("ReSharper", "InvalidXmlDocComment")]
 public static class ExtensionMethods
 {
+    public static void Deconstruct(this Vector2 v, out float x, out float y)
+    {
+        x = v.x;
+        y = v.y;
+    }
+    public static void Deconstruct(this Vector3 v, out float x, out float y, out float z)
+    {
+        x = v.x;
+        y = v.y;
+        z = v.z;
+    }
+
     public static Color WithAlpha(this Color colour, float a)
         => new Color(colour.r, colour.g, colour.b, a);
 
